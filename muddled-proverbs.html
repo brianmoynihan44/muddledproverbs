@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Muddled Proverb Co. — Wisdom, Loosely Stitched</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#f5eddd;
+  --linen-dark:#ece1cb;
+  --cream:#fbf6ea;
+  --ink:#4a3b2f;
+  --ink-soft:#7a6a58;
+  --thread:#b0413e;
+  --thread-dark:#8e3330;
+  --blue:#5b7b9a;
+  --green:#6e8c61;
+  --gold:#c9a44c;
+  --serif:"IM Fell English",Georgia,"Times New Roman",serif;
+  --display:"IM Fell English SC",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif);color:var(--ink);min-height:100vh;
+  background-color:var(--linen);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(120,90,60,.045) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(120,90,60,.045) 0 1px,transparent 1px 3px);
+  padding:18px;
+}
+.sampler{
+  max-width:860px;margin:0 auto;background:var(--cream);
+  border:1px solid #d8c9a8;border-radius:4px;
+  box-shadow:0 4px 24px rgba(90,65,40,.18);
+  padding:14px;
+}
+.sampler-inner{
+  border:2px dashed var(--thread);border-radius:2px;padding:26px 22px 30px;position:relative;
+}
+.corner{position:absolute;color:var(--thread);font-size:15px;line-height:1;user-select:none}
+.corner.tl{top:5px;left:7px}.corner.tr{top:5px;right:7px}
+.corner.bl{bottom:5px;left:7px}.corner.br{bottom:5px;right:7px}
+
+header{text-align:center;margin-bottom:14px}
+.hearts{display:flex;justify-content:center;align-items:center;gap:22px;margin-bottom:4px}
+.pxheart{width:7px;height:6px;position:relative;transform:scale(2.2);image-rendering:pixelated}
+.pxheart i{position:absolute;width:1px;height:1px;background:var(--thread)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,5vw,40px);letter-spacing:1px;color:var(--thread-dark)}
+.tagline{font-style:italic;color:var(--ink-soft);font-size:15px;min-height:22px;margin-top:2px}
+.est{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:6px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 22px}
+.tab{
+  font-family:var(--display);font-size:15px;color:var(--ink);cursor:pointer;
+  background:var(--linen);border:1.5px dashed #b99f78;border-radius:3px;
+  padding:7px 14px;transition:all .15s;
+}
+.tab:hover{transform:rotate(-1deg);border-color:var(--thread)}
+.tab.active{background:var(--thread);color:var(--cream);border-color:var(--thread-dark);border-style:solid}
+
+.panel{display:none;animation:fadein .3s}
+.panel.show{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ------ wisdom card ------ */
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px}
+.wcard{
+  width:100%;max-width:620px;background:var(--cream);position:relative;
+  border:1px solid #d8c9a8;padding:12px;border-radius:3px;
+  box-shadow:0 3px 14px rgba(90,65,40,.12);
+}
+.wcard-inner{
+  border:2px dashed var(--blue);padding:34px 26px 22px;text-align:center;position:relative;min-height:150px;
+  display:flex;flex-direction:column;justify-content:center;gap:12px;
+}
+.wcard.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.97) rotate(-.6deg)}60%{transform:scale(1.015) rotate(.4deg)}100%{transform:none}}
+.proverb{font-size:clamp(20px,3.6vw,29px);line-height:1.35;font-style:italic}
+.attrib{color:var(--ink-soft);font-size:14px}
+.profundity{font-size:13px;color:var(--gold);letter-spacing:2px}
+.madefrom{font-size:13px;color:var(--ink-soft);border-top:1px dashed #c8b995;padding-top:10px;margin-top:4px;display:none}
+.madefrom.show{display:block}
+.madefrom b{color:var(--blue);font-weight:normal}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.btn{
+  font-family:var(--display);font-size:16px;cursor:pointer;border-radius:3px;
+  background:var(--thread);color:var(--cream);border:1px solid var(--thread-dark);
+  padding:10px 22px;transition:transform .12s;box-shadow:0 2px 0 var(--thread-dark);
+}
+.btn:hover{transform:translateY(-1px) rotate(-.5deg)}
+.btn:active{transform:translateY(1px)}
+.btn.big{font-size:20px;padding:13px 34px}
+.btn.ghost{background:var(--linen);color:var(--ink);border:1.5px dashed #b99f78;box-shadow:none}
+.btn.ghost:hover{border-color:var(--thread)}
+select{
+  font-family:var(--serif);font-size:14px;color:var(--ink);background:var(--linen);
+  border:1.5px dashed #b99f78;border-radius:3px;padding:8px 10px;max-width:100%;
+}
+.stylerow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{
+  font-size:13px;cursor:pointer;background:transparent;border:1px dashed #b99f78;border-radius:20px;
+  padding:5px 13px;color:var(--ink-soft);font-family:var(--serif);
+}
+.chip.active{background:var(--blue);color:var(--cream);border-style:solid;border-color:var(--blue)}
+.hint{font-size:13px;color:var(--ink-soft);font-style:italic;text-align:center}
+
+/* ------ mixer ------ */
+.mixgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:600px){.mixgrid{grid-template-columns:1fr}}
+.mixcol{background:var(--linen);border:1.5px dashed #b99f78;border-radius:3px;padding:14px;text-align:center}
+.mixcol h3{font-family:var(--display);font-weight:400;color:var(--blue);margin-bottom:8px;font-size:17px}
+.mixcol select{width:100%;margin-bottom:8px}
+
+/* ------ game ------ */
+.scoreboard{display:flex;gap:18px;justify-content:center;font-size:14px;color:var(--ink-soft);margin-bottom:12px}
+.scoreboard b{color:var(--thread-dark);font-size:17px}
+.qcard{max-width:620px;margin:0 auto 16px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:620px;margin:0 auto}
+@media(max-width:600px){.options{grid-template-columns:1fr}}
+.opt{
+  font-family:var(--serif);font-size:14px;text-align:left;cursor:pointer;
+  background:var(--cream);border:1.5px dashed #b99f78;border-radius:3px;padding:10px 12px;color:var(--ink);
+  transition:all .12s;
+}
+.opt:hover{border-color:var(--blue)}
+.opt.picked{background:var(--blue);color:var(--cream);border-style:solid;border-color:var(--blue)}
+.opt.right{background:var(--green);color:var(--cream);border-style:solid;border-color:var(--green)}
+.opt.wrong{background:var(--thread);color:var(--cream);border-style:solid;border-color:var(--thread-dark)}
+.opt:disabled{cursor:default;opacity:.92}
+.verdict{text-align:center;font-style:italic;font-size:17px;min-height:26px;margin:14px 0 10px}
+.gamectr{text-align:center}
+
+/* ------ hall ------ */
+.hall h2{font-family:var(--display);font-weight:400;text-align:center;color:var(--thread-dark);margin:6px 0 14px;font-size:22px}
+.hallgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.hallgrid{grid-template-columns:1fr}}
+.hallcard{
+  background:var(--linen);border:1.5px dashed #b99f78;border-radius:3px;padding:16px;position:relative;
+}
+.hallcard p{font-style:italic;font-size:16px;line-height:1.4}
+.hallcard .who{font-size:12px;color:var(--ink-soft);margin-top:8px;font-style:normal}
+.unfav{
+  position:absolute;top:6px;right:8px;background:none;border:none;cursor:pointer;
+  color:var(--ink-soft);font-size:14px;font-family:var(--serif);
+}
+.unfav:hover{color:var(--thread)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);font-style:italic;padding:18px}
+
+footer{text-align:center;margin-top:26px;font-size:12px;color:var(--ink-soft)}
+footer .stitchline{color:var(--thread);letter-spacing:4px;margin-bottom:6px;font-size:11px}
+
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:var(--cream);padding:10px 20px;border-radius:3px;font-size:14px;
+  transition:transform .25s;z-index:50;font-style:italic;
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="sampler"><div class="sampler-inner">
+  <span class="corner tl">✕</span><span class="corner tr">✕</span>
+  <span class="corner bl">✕</span><span class="corner br">✕</span>
+
+  <header>
+    <div class="hearts">
+      <span class="pxheart" data-heart></span>
+      <h1>The Muddled Proverb Co.</h1>
+      <span class="pxheart" data-heart></span>
+    </div>
+    <div class="tagline" id="tagline">Wisdom, loosely stitched.</div>
+    <div class="est">✕ est. whenever &nbsp;•&nbsp; family owned &amp; confused ✕</div>
+  </header>
+
+  <nav>
+    <button class="tab active" data-panel="machine">The Wisdom Machine</button>
+    <button class="tab" data-panel="mixer">Mix Your Own</button>
+    <button class="tab" data-panel="game">Guess the Muddle</button>
+    <button class="tab" data-panel="hall">Hall of Wisdom</button>
+  </nav>
+
+  <!-- ============ WISDOM MACHINE ============ -->
+  <section class="panel show" id="panel-machine">
+    <div class="stage">
+      <div class="stylerow" id="styleRow">
+        <button class="chip active" data-style="surprise">Surprise me</button>
+        <button class="chip" data-style="splice">Front &amp; back splice</button>
+        <button class="chip" data-style="swap">Word swap</button>
+        <button class="chip" data-style="pivot">Seamless pivot</button>
+        <button class="chip" data-style="chaos">Total chaos</button>
+      </div>
+      <div class="wcard" id="wcard">
+        <div class="wcard-inner">
+          <div class="proverb" id="proverbText">Press the button to receive wisdom.</div>
+          <div class="attrib" id="attribText">— The Management</div>
+          <div class="profundity" id="profText"></div>
+          <div class="madefrom" id="madeFrom"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn big" id="muddleBtn">✂ Muddle Me a Proverb</button>
+        <button class="btn ghost" id="revealBtn">Reveal sources</button>
+        <button class="btn ghost" id="copyBtn">Copy</button>
+        <button class="btn ghost" id="favBtn">♥ Keep it</button>
+      </div>
+      <div class="hint">Every proverb is lovingly mangled from two or more real sayings.</div>
+    </div>
+  </section>
+
+  <!-- ============ MIXER ============ -->
+  <section class="panel" id="panel-mixer">
+    <div class="mixgrid">
+      <div class="mixcol">
+        <h3>Beginnings…</h3>
+        <select id="frontSel"></select>
+        <button class="btn ghost" id="frontDice">🎲 Spin</button>
+      </div>
+      <div class="mixcol">
+        <h3>…Endings</h3>
+        <select id="backSel"></select>
+        <button class="btn ghost" id="backDice">🎲 Spin</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="wcard"><div class="wcard-inner">
+        <div class="proverb" id="mixText"></div>
+        <div class="attrib" id="mixAttrib"></div>
+      </div></div>
+      <div class="controls">
+        <button class="btn" id="mixBoth">🎲🎲 Spin Both</button>
+        <button class="btn ghost" id="mixCopy">Copy</button>
+        <button class="btn ghost" id="mixFav">♥ Keep it</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="panel" id="panel-game">
+    <div class="scoreboard">
+      <span>Score <b id="score">0</b></span>
+      <span>Streak <b id="streak">0</b></span>
+      <span>Best streak <b id="best">0</b></span>
+    </div>
+    <div class="wcard qcard"><div class="wcard-inner">
+      <div class="proverb" id="qText"></div>
+      <div class="attrib">Which <i>two</i> sayings were stitched into this?</div>
+    </div></div>
+    <div class="options" id="options"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="gamectr"><button class="btn" id="nextQ">Next muddle →</button></div>
+  </section>
+
+  <!-- ============ HALL ============ -->
+  <section class="panel hall" id="panel-hall">
+    <h2>The Classics</h2>
+    <div class="hallgrid" id="classicsGrid"></div>
+    <h2 style="margin-top:22px">Your Keepsakes</h2>
+    <div class="hallgrid" id="favGrid"></div>
+  </section>
+
+  <footer>
+    <div class="stitchline">✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕ ✕</div>
+    Handcrafted with love and mild confusion. No proverbs were harmed — merely rearranged.<br>
+    A stitch in time is worth two in the bush.
+  </footer>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================
+   CORPUS — "front | back", [nouns], {verbs}
+   ===================================================== */
+var RAW = [
+"A [stitch] in [time] | {saves} [nine]",
+"The early [bird] | {catches} the [worm]",
+"The squeaky [wheel] | {gets} the [grease]",
+"A [friend] in need | is a [friend] indeed",
+"A rolling [stone] | {gathers} no [moss]",
+"A watched [pot] | never {boils}",
+"[Absence] | {makes} the [heart] grow fonder",
+"[Actions] | {speak} louder than [words]",
+"An [apple] a day | {keeps} the [doctor] away",
+"Every [cloud] | {has} a [silver lining]",
+"[Curiosity] | {killed} the [cat]",
+"The [grass] is always greener | on the other side of the [fence]",
+"Don't {count} your [chickens] | before they {hatch}",
+"Don't {put} all your [eggs] | in one [basket]",
+"Don't {look} a [gift horse] | in the [mouth]",
+"You can't {judge} a [book] | by its [cover]",
+"You can't {have} your [cake] | and {eat} it too",
+"You can {lead} a [horse] to [water] | but you can't make it {drink}",
+"When in [Rome] | {do} as the [Romans] do",
+"When the [cat]'s away | the [mice] will {play}",
+"[Birds] of a feather | {flock} together",
+"A [bird] in the [hand] | is worth two in the [bush]",
+"[Beggars] | can't be [choosers]",
+"Better late | than never",
+"[Blood] is thicker | than [water]",
+"[Beauty] is | in the [eye] of the [beholder]",
+"[Cleanliness] is | next to [godliness]",
+"Don't {bite} the [hand] | that {feeds} you",
+"Don't {cry} over | spilled [milk]",
+"Don't {put} the [cart] | before the [horse]",
+"The [apple] doesn't fall | far from the [tree]",
+"Every [dog] | {has} its [day]",
+"[Fortune] {favors} | the bold",
+"Good [things] come | to those who {wait}",
+"[Haste] | {makes} [waste]",
+"[Honesty] is | the best [policy]",
+"If it ain't broke | don't {fix} it",
+"If you can't stand the [heat] | {get} out of the [kitchen]",
+"If you {give} a [mouse] a [cookie] | he'll {ask} for a glass of [milk]",
+"[Laughter] is | the best [medicine]",
+"Let sleeping [dogs] | {lie}",
+"[Lightning] never {strikes} | twice in the same [place]",
+"[Money] doesn't {grow} | on [trees]",
+"[Necessity] is | the [mother] of [invention]",
+"One man's [trash] | is another man's [treasure]",
+"People who live in [glass houses] | shouldn't {throw} [stones]",
+"[Practice] | {makes} perfect",
+"[Rome] | wasn't {built} in a day",
+"Slow and steady | {wins} the [race]",
+"The [pen] is mightier | than the [sword]",
+"The [proof] of the [pudding] | is in the [eating]",
+"The [road] to [hell] | is paved with good [intentions]",
+"There's no [place] | like [home]",
+"There's no such thing | as a free [lunch]",
+"Too many [cooks] | {spoil} the [broth]",
+"Two [heads] | are better than one",
+"Two [wrongs] | don't {make} a [right]",
+"What goes around | comes around",
+"When it {rains} | it {pours}",
+"Where there's [smoke] | there's [fire]",
+"Where there's a [will] | there's a [way]",
+"You can't {teach} an old [dog] | new [tricks]",
+"You can't {make} an [omelet] | without {breaking} a few [eggs]",
+"A [penny] saved | is a [penny] earned",
+"All that {glitters} | is not [gold]",
+"All's fair | in [love] and [war]",
+"All's well | that ends well",
+"An [ounce] of [prevention] | is worth a [pound] of [cure]",
+"Ask a silly [question] | {get} a silly [answer]",
+"Barking [dogs] | seldom {bite}",
+"Don't {burn} your [bridges] | behind you",
+"We'll {cross} that [bridge] | when we {come} to it",
+"Don't {throw} the [baby] out | with the [bathwater]",
+"Easy come | easy go",
+"Every [rose] | {has} its [thorn]",
+"{Give} a man a [fish] | and you {feed} him for a day",
+"Great [minds] | {think} alike",
+"Half a [loaf] | is better than none",
+"He who {hesitates} | is lost",
+"He who {laughs} last | {laughs} longest",
+"[Hindsight] | is twenty-twenty",
+"[Home] is | where the [heart] is",
+"[Hope] | {springs} eternal",
+"If the [shoe] fits | {wear} it",
+"If [wishes] were [horses] | [beggars] would {ride}",
+"[Ignorance] | is [bliss]",
+"It takes two | to [tango]",
+"It's always darkest | before the [dawn]",
+"It ain't over | till the [fat lady] {sings}",
+"Keep your [friends] close | and your [enemies] closer",
+"{Kill} two [birds] | with one [stone]",
+"{Look} before | you {leap}",
+"Loose [lips] | {sink} [ships]",
+"{Make} [hay] | while the [sun] shines",
+"[Misery] loves | [company]",
+"Don't {change} [horses] | in midstream",
+"Old [habits] | {die} hard",
+"Once bitten | twice shy",
+"Out of [sight] | out of [mind]",
+"Out of the [frying pan] | into the [fire]",
+"[Patience] is | a [virtue]",
+"[Silence] is | golden",
+"Still [waters] | {run} deep",
+"{Strike} while | the [iron] is hot",
+"The best [things] in life | are free",
+"The [devil] is | in the [details]",
+"The [straw] that | {broke} the [camel]'s back",
+"[Variety] is | the [spice] of life",
+"What doesn't {kill} you | {makes} you stronger",
+"You {reap} | what you {sow}",
+"The [customer] | is always right",
+"[Time] | {heals} all [wounds]",
+"[Time] flies | when you're having fun",
+"A [leopard] can't {change} | its [spots]",
+"Don't {judge} a man | until you've walked a mile in his [shoes]",
+"[Money] is the [root] | of all [evil]",
+"{Feed} a [cold] | {starve} a [fever]",
+"Cold [hands] | warm [heart]",
+"A [chain] is only as strong | as its weakest [link]",
+"Don't {rock} | the [boat]",
+"A [picture] is worth | a thousand [words]",
+"Nothing ventured | nothing gained",
+"Better safe | than sorry",
+"[Boys] will | be [boys]",
+"[Charity] begins | at [home]",
+"Early to bed and early to rise | makes a man healthy, wealthy, and wise",
+"[Familiarity] breeds | [contempt]",
+"Finders keepers | losers weepers",
+"First come | first served",
+"[Fools] {rush} in | where [angels] fear to tread",
+"{Give} him an [inch] | and he'll {take} a [mile]",
+"[God] {helps} those | who {help} themselves",
+"Good [fences] {make} | good [neighbors]",
+"[History] {repeats} | itself",
+"Idle [hands] are | the [devil]'s workshop",
+"If at first you don't succeed | {try}, try again",
+"If you can't {beat} them | {join} them",
+"If you {lie} down with [dogs] | you'll {get} up with [fleas]",
+"It takes a [village] | to {raise} a [child]",
+"[Jack] of all [trades] | [master] of none",
+"[Knowledge] is | [power]",
+"Like [father] | like [son]",
+"Man cannot {live} | on [bread] alone",
+"Many [hands] {make} | light [work]",
+"{Measure} twice | {cut} once",
+"Monkey see | monkey do",
+"Never {bite} off more | than you can {chew}",
+"Never {put} off until tomorrow | what you can {do} today",
+"No [news] is | good [news]",
+"No [pain] | no [gain]",
+"One bad [apple] | {spoils} the [bunch]",
+"[Opposites] | {attract}",
+"[Revenge] is a [dish] | best served cold",
+"Seeing is | believing",
+"Six of one | half a dozen of the other",
+"{Speak} softly and | {carry} a big [stick]",
+"The best [defense] | is a good [offense]",
+"The bigger they are | the harder they {fall}",
+"There's more than one way | to {skin} a [cat]",
+"Those who can't {do} | {teach}",
+"{Throw} [caution] | to the [wind]",
+"[Time] is | [money]",
+"Waste not | want not",
+"When [life] {gives} you [lemons] | {make} [lemonade]",
+"You are what | you {eat}",
+"You can't {win} | them all",
+"You snooze | you lose",
+"The [pot] calling the [kettle] | black",
+"Not the sharpest [tool] | in the [shed]",
+"Like finding a [needle] | in a [haystack]",
+"Don't {beat} | around the [bush]",
+"A [wolf] | in [sheep]'s clothing",
+"The [elephant] | in the [room]"
+];
+
+var ATTRIBS = [
+"— Ancient Proverb (probably)",
+"— Confucius, allegedly",
+"— Grandma, circa 1987",
+"— Old Wives' Tale No. 47",
+"— An expired fortune cookie",
+"— Aristotle's lesser-known cousin",
+"— Stitched on a pillow somewhere",
+"— Uncle Jerry, at Thanksgiving",
+"— Anonymous, and wisely so",
+"— The back of a cereal box",
+"— Traditional (citation needed)",
+"— Somebody's mom, mid-argument"
+];
+
+var CLASSICS = [
+["We'll burn that bridge when we get to it.","the all-time champion"],
+["It's not rocket surgery.","rocket science × brain surgery"],
+["Not the sharpest needle in the haystack.","tool in the shed × needle in a haystack"],
+["We'll cross that bridge and eat it too.","cross that bridge × have your cake"],
+["Let's not beat around the dead horse.","beat around the bush × beat a dead horse"],
+["You can't make an omelet without breaking a leg.","omelet × showbiz"],
+["That's a tough nut to swallow.","tough nut to crack × hard pill to swallow"],
+["You've opened this can of worms, now lie in it.","can of worms × made your bed"],
+["The early bird gathers no moss.","early bird × rolling stone"],
+["Don't count your chickens before they come home to roost.","counting chickens × roosting chickens"],
+["Every cloud has a silver spoon in its mouth.","silver lining × silver spoon"],
+["It's all fun and games until the fat lady sings.","fun and games × the fat lady"]
+];
+
+var PRAISE = ["You hit the nail right on the nose!","Well, butter my biscuits — correct!","Two birds, one scone!","Sharp as a whistle, you are!","That's the way the cookie bounces!"];
+var CONSOLE_ = ["Close, but no banana!","You're barking up the wrong alley!","Back to the drawing table!","Don't cry over spilled beans!","Every dog has his off day!"];
+
+var STOP = {};
+"the a an and or but of in on at to for with by is are was were be been it its it's that this those these you your he she his her they their we our i my me him them who what when where there here no not don't can't won't never always as so than then too very will would could should have has had do does did from into out up down off over under before after if".split(" ").forEach(function(w){STOP[w]=1});
+
+/* ---------- parsing ---------- */
+function stripMarkers(s){return s.replace(/[\[\]{}]/g,"")}
+function tidy(s){
+  s=s.replace(/\s+/g," ").trim();
+  s=s.charAt(0).toUpperCase()+s.slice(1);
+  s=s.replace(/[\s,;]+$/,"");
+  if(!/[.!?]$/.test(s))s+=".";
+  return s;
+}
+function parseEntry(raw){
+  var parts=raw.split("|");
+  var front=stripMarkers(parts[0]).trim();
+  var back=stripMarkers(parts[1]).trim();
+  var display=(front+" "+back).replace(/\s+/g," ");
+  var nouns=[],verbs=[],m;
+  var reN=/\[([^\]]+)\]/g,reV=/\{([^}]+)\}/g;
+  while((m=reN.exec(raw)))nouns.push(m[1]);
+  while((m=reV.exec(raw)))verbs.push(m[1]);
+  return {raw:raw,display:display,front:front,back:back,nouns:nouns,verbs:verbs};
+}
+var CORPUS=RAW.map(parseEntry);
+var ALL_NOUNS=[],ALL_VERBS=[];
+CORPUS.forEach(function(p){ALL_NOUNS.push.apply(ALL_NOUNS,p.nouns);ALL_VERBS.push.apply(ALL_VERBS,p.verbs)});
+
+/* ---------- helpers ---------- */
+function ri(n){return Math.floor(Math.random()*n)}
+function pick(arr){return arr[ri(arr.length)]}
+function pickTwo(arr){var i=ri(arr.length),j=ri(arr.length-1);if(j>=i)j++;return [arr[i],arr[j]]}
+function norm(w){return w.toLowerCase().replace(/[^a-z']/g,"")}
+function sameWord(a,b){a=norm(a);b=norm(b);if(!a||!b)return false;return a===b||a===b+"s"||b===a+"s"}
+function matchCase(orig,repl){
+  if(/^[A-Z]/.test(orig))return repl.charAt(0).toUpperCase()+repl.slice(1);
+  return repl.toLowerCase();
+}
+
+/* ---------- generators ---------- */
+function genSplice(){
+  var ab=pickTwo(CORPUS);
+  return {text:tidy(ab[0].front+" "+ab[1].back),sources:[ab[0].display,ab[1].display],style:"Front & back splice"};
+}
+function genSwap(){
+  var tries=30;
+  while(tries--){
+    var p=pick(CORPUS);
+    var pool=[];
+    p.nouns.forEach(function(w){pool.push([w,"n"])});
+    p.verbs.forEach(function(w){pool.push([w,"v"])});
+    if(!pool.length)continue;
+    var howMany=pool.length>1&&Math.random()<0.45?2:1;
+    var text=p.display,donors=[];
+    var chosen=pool.slice().sort(function(){return Math.random()-0.5}).slice(0,howMany);
+    var ok=true;
+    chosen.forEach(function(cw){
+      var word=cw[0],kind=cw[1];
+      var donor=null,guard=25;
+      while(guard--){
+        var d=pick(CORPUS);
+        if(d===p)continue;
+        var bank=kind==="n"?d.nouns:d.verbs;
+        if(!bank.length)continue;
+        var w2=pick(bank);
+        if(sameWord(w2,word))continue;
+        donor={word:w2,from:d.display};break;
+      }
+      if(!donor){ok=false;return}
+      var re=new RegExp("\\b"+word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b");
+      if(!re.test(text)){ok=false;return}
+      text=text.replace(re,matchCase(word,donor.word));
+      donors.push(donor.from);
+    });
+    if(!ok)continue;
+    var srcs=[p.display].concat(donors.filter(function(v,i,a){return a.indexOf(v)===i&&v!==p.display}));
+    return {text:tidy(text),sources:srcs,style:"Word swap"};
+  }
+  return genSplice();
+}
+var PIVOTS=null;
+function buildPivots(){
+  PIVOTS=[];
+  for(var i=0;i<CORPUS.length;i++){
+    var A=CORPUS[i],at=A.display.split(" ");
+    for(var j=0;j<CORPUS.length;j++){
+      if(i===j)continue;
+      var B=CORPUS[j],bt=B.display.split(" ");
+      for(var p=1;p<at.length-1;p++){
+        var w=norm(at[p]);
+        if(!w||STOP[w]||w.length<3)continue;
+        for(var q=0;q<bt.length-1;q++){
+          if(!sameWord(at[p],bt[q]))continue;
+          if(p<1||bt.length-1-q<2)continue;
+          var joined=at.slice(0,p+1).concat(bt.slice(q+1)).join(" ");
+          var jt=tidy(joined);
+          if(jt===tidy(A.display)||jt===tidy(B.display))continue;
+          PIVOTS.push({text:jt,sources:[A.display,B.display]});
+        }
+      }
+    }
+  }
+}
+function genPivot(){
+  if(!PIVOTS)buildPivots();
+  if(!PIVOTS.length)return genSplice();
+  var pv=pick(PIVOTS);
+  return {text:pv.text,sources:pv.sources,style:"Seamless pivot"};
+}
+function genChaos(){
+  var tries=20;
+  while(tries--){
+    var p=pick(CORPUS);
+    if(p.nouns.length+p.verbs.length<2)continue;
+    var text=p.display,donors=[],changed=0;
+    p.nouns.forEach(function(w){
+      if(Math.random()<0.85){
+        var d=pick(CORPUS);if(d===p)return;
+        var bank=d.nouns.length?d.nouns:ALL_NOUNS;
+        var w2=pick(bank);if(sameWord(w2,w))return;
+        var re=new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b");
+        if(!re.test(text))return;
+        text=text.replace(re,matchCase(w,w2));donors.push(d.display);changed++;
+      }
+    });
+    p.verbs.forEach(function(w){
+      if(Math.random()<0.7){
+        var d=pick(CORPUS);if(d===p)return;
+        var bank=d.verbs.length?d.verbs:ALL_VERBS;
+        var w2=pick(bank);if(sameWord(w2,w))return;
+        var re=new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b");
+        if(!re.test(text))return;
+        text=text.replace(re,matchCase(w,w2));donors.push(d.display);changed++;
+      }
+    });
+    if(changed<2)continue;
+    var srcs=[p.display].concat(donors.filter(function(v,i,a){return a.indexOf(v)===i&&v!==p.display}).slice(0,3));
+    return {text:tidy(text),sources:srcs,style:"Total chaos"};
+  }
+  return genSplice();
+}
+function generate(style){
+  switch(style){
+    case "splice":return genSplice();
+    case "swap":return genSwap();
+    case "pivot":return genPivot();
+    case "chaos":return genChaos();
+    default:return generate(pick(["splice","splice","swap","pivot","chaos"]));
+  }
+}
+function profundity(text){
+  var h=0;for(var i=0;i<text.length;i++)h=(h*31+text.charCodeAt(i))>>>0;
+  var stars=2+(h%4);
+  return "Profundity: "+"★".repeat(stars)+"☆".repeat(5-stars);
+}
+
+/* =====================================================
+   UI  (skipped when running headless tests)
+   ===================================================== */
+if(typeof document!=="undefined"){(function(){
+
+  /* pixel hearts */
+  var HEART=[[1,0],[2,0],[4,0],[5,0],[0,1],[3,1],[6,1],[0,2],[6,2],[1,3],[5,3],[2,4],[4,4],[3,5]];
+  document.querySelectorAll("[data-heart]").forEach(function(el){
+    HEART.forEach(function(px){
+      var i=document.createElement("i");
+      i.style.left=px[0]+"px";i.style.top=px[1]+"px";
+      el.appendChild(i);
+    });
+  });
+
+  /* tabs */
+  var tabs=document.querySelectorAll(".tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      tabs.forEach(function(x){x.classList.remove("active")});
+      t.classList.add("active");
+      document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("show")});
+      document.getElementById("panel-"+t.dataset.panel).classList.add("show");
+    });
+  });
+
+  /* toast */
+  var toastTimer=null;
+  function toast(msg){
+    var t=document.getElementById("toast");
+    t.textContent=msg;t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove("show")},2200);
+  }
+  function copyText(txt){
+    var full=txt+" "+currentAttribFor(txt);
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(full).then(function(){toast("Copied! Go spread the wisdom.")},function(){toast("Couldn't copy, alas.")});
+    }else toast("Copying isn't supported here, alas.");
+  }
+  function currentAttribFor(txt){
+    var h=0;for(var i=0;i<txt.length;i++)h=(h*33+txt.charCodeAt(i))>>>0;
+    return ATTRIBS[h%ATTRIBS.length];
+  }
+
+  /* favorites */
+  function loadFavs(){try{return JSON.parse(localStorage.getItem("muddleFavs")||"[]")}catch(e){return window.__favs||[]}}
+  function saveFavs(f){try{localStorage.setItem("muddleFavs",JSON.stringify(f))}catch(e){window.__favs=f}}
+  function addFav(text,sources){
+    var favs=loadFavs();
+    if(favs.some(function(f){return f.text===text})){toast("Already in your keepsakes!");return}
+    favs.unshift({text:text,sources:sources||[]});
+    saveFavs(favs);renderFavs();
+    toast("Stitched into your keepsakes ♥");
+  }
+  function renderFavs(){
+    var g=document.getElementById("favGrid"),favs=loadFavs();
+    g.innerHTML="";
+    if(!favs.length){
+      g.innerHTML='<div class="empty">Nothing kept yet. When a muddle speaks to you, press ♥ Keep it.</div>';
+      return;
+    }
+    favs.forEach(function(f,idx){
+      var d=document.createElement("div");d.className="hallcard";
+      var p=document.createElement("p");p.textContent="“"+f.text+"”";
+      var who=document.createElement("div");who.className="who";
+      who.textContent=f.sources&&f.sources.length?("from: "+f.sources.join("  ×  ")):currentAttribFor(f.text);
+      var x=document.createElement("button");x.className="unfav";x.textContent="✕ remove";
+      x.addEventListener("click",function(){
+        var favs2=loadFavs();favs2.splice(idx,1);saveFavs(favs2);renderFavs();
+      });
+      d.appendChild(x);d.appendChild(p);d.appendChild(who);g.appendChild(d);
+    });
+  }
+
+  /* classics */
+  (function(){
+    var g=document.getElementById("classicsGrid");
+    CLASSICS.forEach(function(c){
+      var d=document.createElement("div");d.className="hallcard";
+      d.innerHTML="<p>“"+c[0]+"”</p><div class='who'>"+c[1]+"</div>";
+      g.appendChild(d);
+    });
+  })();
+
+  /* scramble animation */
+  function scrambleInto(el,text,done){
+    var glyphs="✕abcdefghijklmnopqrstuvwxyz  ··";
+    var steps=Math.max(14,Math.min(30,text.length)),step=0;
+    var iv=setInterval(function(){
+      step++;
+      var reveal=Math.floor(text.length*step/steps);
+      var out=text.slice(0,reveal);
+      for(var i=reveal;i<text.length;i++){
+        out+=text[i]===" "?" ":glyphs[ri(glyphs.length)];
+      }
+      el.textContent=out;
+      if(step>=steps){clearInterval(iv);el.textContent=text;if(done)done()}
+    },34);
+    return iv;
+  }
+
+  /* ------- wisdom machine ------- */
+  var curStyle="surprise",current=null,animTimer=null;
+  document.querySelectorAll("#styleRow .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      document.querySelectorAll("#styleRow .chip").forEach(function(x){x.classList.remove("active")});
+      c.classList.add("active");curStyle=c.dataset.style;
+    });
+  });
+  function muddle(){
+    current=generate(curStyle);
+    var card=document.getElementById("wcard");
+    card.classList.remove("pop");void card.offsetWidth;card.classList.add("pop");
+    document.getElementById("madeFrom").classList.remove("show");
+    document.getElementById("attribText").textContent="";
+    document.getElementById("profText").textContent="";
+    if(animTimer)clearInterval(animTimer);
+    animTimer=scrambleInto(document.getElementById("proverbText"),current.text,function(){
+      document.getElementById("attribText").textContent=currentAttribFor(current.text);
+      document.getElementById("profText").textContent=profundity(current.text);
+    });
+  }
+  document.getElementById("muddleBtn").addEventListener("click",muddle);
+  document.getElementById("revealBtn").addEventListener("click",function(){
+    if(!current){toast("Muddle something first!");return}
+    var mf=document.getElementById("madeFrom");
+    mf.innerHTML="<b>"+current.style+"</b> of: “"+current.sources.join("” × “")+"”";
+    mf.classList.toggle("show");
+  });
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    if(!current){toast("Muddle something first!");return}
+    copyText(current.text);
+  });
+  document.getElementById("favBtn").addEventListener("click",function(){
+    if(!current){toast("Muddle something first!");return}
+    addFav(current.text,current.sources);
+  });
+
+  /* ------- mixer ------- */
+  var frontSel=document.getElementById("frontSel"),backSel=document.getElementById("backSel");
+  CORPUS.forEach(function(p,i){
+    var o1=document.createElement("option");o1.value=i;o1.textContent=p.front+" …";
+    var o2=document.createElement("option");o2.value=i;o2.textContent="… "+p.back;
+    frontSel.appendChild(o1);backSel.appendChild(o2);
+  });
+  function mixUpdate(animate){
+    var f=CORPUS[+frontSel.value],b=CORPUS[+backSel.value];
+    var text=tidy(f.front+" "+b.back);
+    var el=document.getElementById("mixText");
+    if(animate)scrambleInto(el,text);else el.textContent=text;
+    document.getElementById("mixAttrib").textContent=currentAttribFor(text);
+  }
+  frontSel.addEventListener("change",function(){mixUpdate(false)});
+  backSel.addEventListener("change",function(){mixUpdate(false)});
+  document.getElementById("frontDice").addEventListener("click",function(){frontSel.value=ri(CORPUS.length);mixUpdate(true)});
+  document.getElementById("backDice").addEventListener("click",function(){backSel.value=ri(CORPUS.length);mixUpdate(true)});
+  document.getElementById("mixBoth").addEventListener("click",function(){
+    frontSel.value=ri(CORPUS.length);backSel.value=ri(CORPUS.length);mixUpdate(true);
+  });
+  document.getElementById("mixCopy").addEventListener("click",function(){
+    copyText(document.getElementById("mixText").textContent);
+  });
+  document.getElementById("mixFav").addEventListener("click",function(){
+    var f=CORPUS[+frontSel.value],b=CORPUS[+backSel.value];
+    addFav(document.getElementById("mixText").textContent,[f.display,b.display]);
+  });
+  frontSel.value=ri(CORPUS.length);backSel.value=ri(CORPUS.length);mixUpdate(false);
+
+  /* ------- game ------- */
+  var score=0,streak=0,best=0,answer=[],picked=[],locked=false;
+  function newQuestion(){
+    picked=[];locked=false;
+    document.getElementById("verdict").textContent="";
+    var ab=pickTwo(CORPUS);
+    answer=[ab[0].display,ab[1].display];
+    var q=tidy(ab[0].front+" "+ab[1].back);
+    scrambleInto(document.getElementById("qText"),q);
+    var decoys=[];
+    var guard=60;
+    while(decoys.length<4&&guard--){
+      var d=pick(CORPUS).display;
+      if(answer.indexOf(d)<0&&decoys.indexOf(d)<0)decoys.push(d);
+    }
+    var opts=answer.concat(decoys).sort(function(){return Math.random()-0.5});
+    var box=document.getElementById("options");box.innerHTML="";
+    opts.forEach(function(text){
+      var b=document.createElement("button");b.className="opt";b.textContent=text;
+      b.addEventListener("click",function(){
+        if(locked)return;
+        if(b.classList.contains("picked")){
+          b.classList.remove("picked");picked.splice(picked.indexOf(text),1);return;
+        }
+        if(picked.length>=2)return;
+        b.classList.add("picked");picked.push(text);
+        if(picked.length===2)judge();
+      });
+      box.appendChild(b);
+    });
+  }
+  function judge(){
+    locked=true;
+    var right=picked.every(function(p){return answer.indexOf(p)>=0});
+    var v=document.getElementById("verdict");
+    document.querySelectorAll("#options .opt").forEach(function(b){
+      var isAns=answer.indexOf(b.textContent)>=0;
+      if(isAns)b.classList.add("right");
+      else if(b.classList.contains("picked"))b.classList.add("wrong");
+      b.disabled=true;
+    });
+    if(right){
+      score++;streak++;best=Math.max(best,streak);
+      v.textContent=PRAISE[ri(PRAISE.length)];v.style.color="var(--green)";
+    }else{
+      streak=0;
+      v.textContent=CONSOLE_[ri(CONSOLE_.length)];v.style.color="var(--thread)";
+    }
+    document.getElementById("score").textContent=score;
+    document.getElementById("streak").textContent=streak;
+    document.getElementById("best").textContent=best;
+  }
+  document.getElementById("nextQ").addEventListener("click",newQuestion);
+  newQuestion();
+
+  /* rotating tagline */
+  var tagTimer=setInterval(function(){
+    var g=genSplice();
+    var el=document.getElementById("tagline");
+    el.style.opacity=0;
+    setTimeout(function(){el.textContent="“"+g.text+"”";el.style.opacity=1},250);
+  },7000);
+  document.getElementById("tagline").style.transition="opacity .25s";
+
+  renderFavs();
+})();}
+</script>
+</body>
+</html>
